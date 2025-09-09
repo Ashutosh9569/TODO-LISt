@@ -1,0 +1,326 @@
+/* Import Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* Basic Reset & Body Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #a770ef, #cf8bf3, #fcc2c7);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow: hidden;
+}
+
+/* Glassmorphism Container */
+.container {
+    width: 100%;
+    max-width: 600px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    padding: 40px 30px;
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.container:hover {
+    transform: translateY(-5px);
+}
+
+.todo-app h2 {
+    color: #fff;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    text-align: center;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Input Row Styling */
+.row {
+    display: flex;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 30px;
+    margin-bottom: 25px;
+    padding-left: 20px;
+    align-items: center;
+    transition: box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.row:focus-within {
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.3);
+}
+
+#task-input {
+    flex-grow: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 12px 0;
+    color: #fff;
+    font-size: 17px;
+    font-family: 'Poppins', sans-serif;
+    min-width: 80px;
+}
+
+#due-date-input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    padding: 10px 5px;
+    border-left: 1px solid rgba(255, 255, 255, 0.3);
+    margin: 0 5px;
+    flex-shrink: 0;
+    max-width: 180px;
+    font-size: 15px;
+    cursor: pointer;
+}
+#due-date-input::-webkit-calendar-picker-indicator {
+    filter: invert(1) brightness(1.2);
+    cursor: pointer;
+    margin-left: 5px;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+}
+#due-date-input::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+}
+
+#task-input::placeholder { color: rgba(255, 255, 255, 0.7); }
+
+#add-task-btn {
+    border: none;
+    outline: none;
+    padding: 16px 35px;
+    background: linear-gradient(45deg, #6a11cb, #2575fc);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+#add-task-btn:hover {
+    transform: scale(1.08) translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Task List Styling */
+#task-list {
+    list-style: none;
+    max-height: 280px;
+    overflow-y: auto;
+    padding-right: 10px;
+    margin-top: 15px;
+}
+
+#task-list::-webkit-scrollbar {
+    width: 8px;
+}
+#task-list::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+#task-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 10px;
+    transition: background 0.3s ease;
+}
+#task-list::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.6);
+}
+
+#task-list li {
+    font-size: 17px;
+    padding: 15px 90px 15px 50px;
+    cursor: pointer;
+    position: relative;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    animation: fadeIn 0.5s ease;
+    border-left: 6px solid transparent;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+#task-list li.overdue {
+    border-left-color: #ff4d4d;
+    background: rgba(255, 77, 77, 0.1);
+}
+
+#task-list li:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+.task-content { flex-grow: 1; }
+.task-text { word-break: break-word; font-weight: 500; }
+
+.due-date {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 5px;
+    font-weight: 400;
+}
+li.overdue .due-date {
+    color: #ff4d4d;
+    font-weight: 600;
+}
+
+.edit-input {
+    width: 100%;
+    border: none;
+    background: rgba(0, 0, 0, 0.4);
+    color: #fff;
+    padding: 7px;
+    border-radius: 5px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 17px;
+    outline: 1px solid #6a11cb;
+}
+
+#task-list li::before {
+    content: '';
+    position: absolute;
+    height: 24px;
+    width: 24px;
+    border: 2px solid #a770ef;
+    border-radius: 50%;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    transition: all 0.3s ease;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+#task-list li.completed {
+    color: rgba(255, 255, 255, 0.6);
+    border-left-color: #00ff89;
+}
+#task-list li.completed .task-text {
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+    text-decoration-color: rgba(255, 255, 255, 0.7);
+}
+#task-list li.completed::before {
+    background: #00ff89;
+    border-color: #00ff89;
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" fill="white" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>');
+    background-size: 18px;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.action-btns {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    gap: 8px;
+}
+.action-btns button {
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.8);
+    background: rgba(0, 0, 0, 0.2);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+.action-btns button:hover {
+    color: white;
+    transform: scale(1.2) translateY(-1px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+.edit-btn:hover { background: #6a11cb; }
+.delete-btn:hover { background: #ff4d4d; }
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    margin-top: 25px;
+    font-size: 15px;
+}
+
+#task-counter {
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 500;
+}
+
+.filters button {
+    background: transparent;
+    border: 1px solid transparent;
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    margin: 0 8px;
+    padding: 7px 14px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.filters button.active {
+    color: #fff;
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    border-color: transparent;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.filters button:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+#clear-completed-btn {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    transition: color 0.3s ease, transform 0.2s ease;
+    font-weight: 500;
+}
+
+#clear-completed-btn:hover {
+    color: #fff;
+    transform: scale(1.05);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#task-list li.fall {
+    transform: translateY(30px) rotateZ(8deg);
+    opacity: 0;
+    transition: all 0.5s ease-out;
+}

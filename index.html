@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart To-Do List</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="todo-app">
+            <h2>My Day ✨</h2>
+            <div class="row">
+                <input type="text" id="task-input" placeholder="What's the plan?">
+                <input type="datetime-local" id="due-date-input">
+                <button id="add-task-btn">Add Task</button>
+            </div>
+            
+            <ul id="task-list">
+                </ul>
+
+            <div class="controls">
+                <span id="task-counter">0 tasks left</span>
+                <div class="filters">
+                    <button class="active" data-filter="all">All</button>
+                    <button data-filter="active">Active</button>
+                    <button data-filter="completed">Completed</button>
+                </div>
+                <button id="clear-completed-btn">Clear Completed</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
